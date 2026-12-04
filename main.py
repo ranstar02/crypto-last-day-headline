@@ -25,6 +25,8 @@ def validate(line: str) -> list[str]:
         problems.append("trailing whitespace")
     if "\n" in line or "\r" in line:
         problems.append("contains a newline (must be a single line)")
+    if "  " in line:
+        problems.append("contains a double space")
     if not (1 <= len(line) <= 200):
         problems.append(f"length {len(line)} outside the 1-200 character gate")
     if not line.strip():
